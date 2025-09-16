@@ -64,8 +64,19 @@ class LoginRequest extends FormRequest
         }
 
         // $userDetails = UserService::getUserDetails($decryptedId);
-        $userDetails = UserDetails::getUserDetails($decryptedId);
-        // dump($userDetails);
+       // $userDetails = UserDetails::getUserDetails($decryptedId);
+        $userDetailsArr = UserDetails::getUserDetails([0, '', 0, $decryptedId]);
+
+
+        $userDetails = $userDetailsArr[0] ?? null;
+
+        if (!$userDetails) {
+            // Handle the error, e.g. throw exception or return
+            throw ValidationException::withMessages([
+                'id' => 'User details not found.',
+            ]);
+        }
+        // dd($userDetails);
 
         // Get user access
         $data = [
@@ -89,9 +100,13 @@ class LoginRequest extends FormRequest
         // Store all session data
         Session::put([
             'UserAccess' => $sessionAccess,
+            // 'Employee_ID' => MyHelper::encrypt($userDetails->Usr_ID),
             'Employee_ID' => MyHelper::encrypt($userDetails->Emp_ID),
             'EmployeeNo' => MyHelper::encrypt($userDetails->EmployeeNo),
             'FullName' => MyHelper::encrypt($userDetails->empl_name),
+            'LastName' => MyHelper::encrypt($userDetails->LastName),
+            'FirstName' => MyHelper::encrypt($userDetails->FirstName),
+            'MiddleName' => MyHelper::encrypt($userDetails->MiddleName),
             'Role_ID' => MyHelper::encrypt($userDetails->Role_ID),
             'Department_ID' => MyHelper::encrypt($userDetails->Department_ID),
             'Department' => MyHelper::encrypt($userDetails->Department),
@@ -118,7 +133,9 @@ class LoginRequest extends FormRequest
             'FullName' => MyHelper::encrypt($userDetails->empl_name),
             // 'ScheduleType_ID' => MyHelper::encrypt($userDetails->ScheduleType_ID),
         ]);
-        // dump(Session::get('LocationCode'));
+        // dd(Session::get('FullName'));
+        // dd(session()->all());
+        // dd(MyHelper::decrypt(Session::get('FullName')));
         Session::save();
         RateLimiter::clear($this->throttleKey());
     }

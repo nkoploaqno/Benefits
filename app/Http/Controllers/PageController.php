@@ -4,52 +4,73 @@ namespace App\Http\Controllers;
 
 use App\Helpers\MyHelper;
 use Illuminate\Http\Request;
+use App\Models\Common;
+use App\Models\Profile;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class PageController extends Controller
 {
     public function index()
     {
-        return Inertia::render('home');
-    }
-    // public function home()
-    // {
-    //     return Inertia::render('home');
-    // }
-    public function resignationHome()
-    {
-        return Inertia::render('resignation/home');
+        $user = Auth::user();
+        $Employee_ID = $user->Emp_ID;
+
+        $param = [
+            $Employee_ID
+        ];
+
+
+        $profile = Profile::getProfileCompletion($param);
+
+        if($profile){
+            return Inertia::render('home');
+        } else {
+            Profile::insertUpdateProfile($param);
+            return Inertia::render('home');
+        }
+
     }
 
-    /** ------------------- Approval Page --------------- */
-    public function approval()
+    /** ------------------ Profile --------------- */
+    public function profile()
     {
-        return Inertia::render('resignation-app/myapproval');
+        return Inertia::render('profile/index');
+    }
+    
+    /** ------------------ Form > SLA --------------- */
+    public function sla()
+    {
+        return Inertia::render('forms/sla/index');
+    }
+    /** ------------------ Form > ECard --------------- */
+    public function ecard()
+    {
+        return Inertia::render('forms/ecard/index');
     }
 
-    public function history($EmpRes_ID)
-    {
-        return Inertia::render('resignation-app/other/history', [
-            'EmpRes_ID' => $EmpRes_ID,
+    /** ------------------ User Profile --------------- */
+    public function employeeProfile($id)
+    {        
+        $data = Common::getEmployeeDetails([$id]);
+
+        return Inertia::render('profile/user-profile/index', [
+            'employee' => $data[0] ?? null, 
+            'id' => $id,
         ]);
     }
 
-    /** ------------------ Acceptance Page --------------- */
-    public function acceptance()
+    /** ------------------ Applications > SLA --------------- */
+    public function slaApplications()
     {
-        return Inertia::render('resignation-acc/myacceptance');
+        return Inertia::render('applications/sla/index');
     }
-    public function historyAcc($EmpRes_ID)
+    /** ------------------ Applications > ECard --------------- */
+    public function ecardApplications()
     {
-        return Inertia::render('resignation-acc/other/history', [
-            'EmpRes_ID' => $EmpRes_ID,
-        ]);
+        return Inertia::render('applications/ecard/index');
     }
-    /** ------------------ Report Page --------------- */
 
-    public function report()
-    {
-        return Inertia::render('report/report');
-    }
+
 }

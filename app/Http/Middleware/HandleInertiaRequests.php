@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 use Illuminate\Support\Facades\DB;
+use App\Helpers\MyHelper;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -61,15 +62,19 @@ class HandleInertiaRequests extends Middleware
         parse_str($params, $parsedParams);
         $employeeID = $parsedParams['employeeID'] ?? null;
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
-        // dump($request->user()->info);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
                 'user' => tap($request->user()->load('info'), function ($user) {
-                    $user->info->location = DB::select('UserMgt_prd.dbo.sp_User_Get ?', [$user->info->Employee_ID])[0] ?? null;
+                        
+                    $user->info->location = DB::select('UserMgt_prd.dbo.sp_User_Get ?', [$user->Usr_ID])[0] ?? null;
+                    // $user->info->location = DB::select('UserMgt_prd.dbo.sp_User_Get ?', [$user->info->Employee_ID])[0] ?? null;
+                    // dd($user->info);
                 }),
+
             ],
             'ziggy' => fn(): array => [
                 ...(new Ziggy)->toArray(),
@@ -79,4 +84,45 @@ class HandleInertiaRequests extends Middleware
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
+
+//     public function share(Request $request): array
+//     {
+//         // Parse employee ID from query
+//         $params = $request->query('params');
+//         parse_str($params, $parsedParams);
+//         $employeeID = $parsedParams['employeeID'] ?? null;
+//         // dd($employeeID);
+
+//         // Split a random quote
+//         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
+
+//         return [
+//             ...parent::share($request),
+//             'name' => config('app.name'),
+//             'quote' => ['message' => trim($message), 'author' => trim($author)],
+//             'auth' => [
+//                 'user' => tap($request->user()->load('info'), function ($user) use ($request) {
+//                     // Build parameter array
+//                     $params = [$user->info->Employee_ID]; // Adjust as needed
+
+//                     // Correct DB call
+//                     $user->info->location = DB::select(
+//                         'UserMgt_prd.dbo.sp_User_Get ?',
+//                         $params
+//                     )[0] ?? null;
+
+//                     // If you want to debug here:
+//                     dd($user->info->location);
+//                 }),
+//             ],
+//             'ziggy' => fn(): array => [
+//                 ...(new Ziggy)->toArray(),
+//                 'location' => $request->url(),
+//             ],
+//             'employeeID' => $employeeID,
+//             'sidebarOpen' => ! $request->hasCookie('sidebar_state')
+//                 || $request->cookie('sidebar_state') === 'true',
+//         ];
+// }
+
 }

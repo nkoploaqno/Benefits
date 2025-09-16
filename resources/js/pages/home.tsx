@@ -13,6 +13,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function Home() {
     const { auth } = usePage().props;
     const { user } = auth as { user: User };
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Home" />
@@ -33,7 +34,7 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.6 }}
                 >
-                    Welcome to <span className="font-semibold text-blue-600 dark:text-[#bd0000]">Online Resignation</span>. We're glad to have you
+                    Welcome to <span className="font-semibold text-blue-600 dark:text-[#bd0000]">HR Benefits</span>. We're glad to have you
                     here. Feel free to proceed with your transactions seamlessly.
                 </motion.p>
 

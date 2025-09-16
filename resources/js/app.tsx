@@ -7,7 +7,7 @@ import axios from 'axios';
 import { SWRConfig } from 'swr';
 import { initializeTheme } from './hooks/use-appearance';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Online Resignation';
+const appName = import.meta.env.VITE_APP_NAME || 'Benefits';
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,

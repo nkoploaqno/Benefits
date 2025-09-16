@@ -17,9 +17,11 @@ export interface NavGroup {
 
 export interface NavItem {
     title: string;
-    href: string;
+    href?: string;
     icon?: LucideIcon | null;
     isActive?: boolean;
+    children?: NavItem[];
+    onClick?: () => void;
 }
 
 export interface SharedData {
@@ -65,8 +67,8 @@ export interface User {
     SuperiorEmp_ID: number;
     SuperiorFullName: string;
     SuperiorEmail: string;
-     info?: EmployeeInfo;
-        id: number;
+    info?: EmployeeInfo;
+    id: number;
     name: string;
     email: string;
     avatar?: string;

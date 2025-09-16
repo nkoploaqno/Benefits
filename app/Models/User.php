@@ -51,6 +51,7 @@ class User extends Authenticatable
     }
     public function info()
     {
+    
         return $this->hasOne(Employee::class, 'Employee_ID', 'Emp_ID');
     }
 }

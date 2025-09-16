@@ -4,6 +4,7 @@ import laravel from 'laravel-vite-plugin';
 import { resolve } from 'node:path';
 import path from 'path';
 import { defineConfig } from 'vite';
+
 export default defineConfig({
     plugins: [
         laravel({
@@ -26,13 +27,12 @@ export default defineConfig({
         },
     },
     server: {
-        host: '0.0.0.0',
+        host: 'localhost',         // 👈 binds to localhost only (127.0.0.1)
         port: 5173,
-        origin: 'http://10.101.3.56:5173',
         cors: true,
         strictPort: true,
         hmr: {
-            host: '10.101.3.56',
+            host: 'localhost',     // 👈 HMR (hot module reload) also on localhost
             port: 5173,
         },
     },

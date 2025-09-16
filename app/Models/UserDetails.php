@@ -17,13 +17,20 @@ class UserDetails extends Model
     //     return $result;
     // }
 
-    public static function getUserDetails(int | string $userId)
+    // public static function getUserDetails(int | string $userId)
+    // {
+    //     // dd($userId);
+    //     // $user = DB::connection('employee_db')->select('UserMgt_prd.dbo.sp_User_Get ?', [$userId])[0];
+    //     $user = DB::select('UserMgt_prd.dbo.sp_User_Get ?', [$userId])[0];
+    //     // $user = DB::connection('employee_db')->select('sp_Emp_Get ?', [$userId])[0];
+    //     // dump($user);
+    //     return $user;
+    // }
+
+    public static function getUserDetails($data)
     {
-        // dd($userId);
-        // $user = DB::connection('employee_db')->select('UserMgt_prd.dbo.sp_User_Get ?', [$userId])[0];
-        $user = DB::select('UserMgt_prd.dbo.sp_User_Get ?', [$userId])[0];
-        // $user = DB::connection('employee_db')->select('sp_Emp_Get ?', [$userId])[0];
-        // dump($user);
-        return $user;
+        $result = DB::select('UserMgt_prd.dbo.sp_User_Get ' . MyHelper::generateQM($data), $data);
+        // dd($result);
+        return $result;
     }
 }
